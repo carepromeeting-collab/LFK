@@ -1,24 +1,29 @@
 # Numeric 3D Portrait Studio
 
-A mobile-friendly, static portrait experience with numeric 2.5D depth, touch controls and on-device MediaPipe hand tracking.
+Static, mobile-friendly color numeric portrait with a perspective 3D relief mesh, touch controls and local hand tracking.
 
 ## Publish on GitHub Pages
 
-1. Create a repository and upload **all contents** of this folder to its root, including `index.html`, `.nojekyll` and the `gesture-assets` folder.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**, choose your branch and **/(root)**, then save.
-4. Open the HTTPS address shown in Pages after deployment completes.
+1. Extract this ZIP. Upload **all contents** to the root of your repository, including `index.html`, `.nojekyll` and the entire `gesture-assets` folder.
+2. Open **Settings → Pages**. Select **Deploy from a branch**, your branch and **/(root)**, then save.
+3. Open the **published HTTPS URL** shown in Pages on your phone. It usually looks like `https://username.github.io/repository/`.
 
-Keep the directory structure intact. No build step, API key or backend is required. The bundled model and WebAssembly files are served from the same site.
+The repository file preview at github.com cannot run this website. No build step, API key or external model service is required.
+
+## Camera on a phone
+
+- Open the published Pages URL directly in Chrome or Safari.
+- Tap **Camera on** and grant camera permission.
+- If permission was denied, allow Camera in the browser's site settings and try again. Close other camera apps if the camera is busy.
+- Camera frames are processed locally on the device. The model and WebAssembly files must remain in `gesture-assets`.
 
 ## Controls
 
-- Drag the portrait to move its simulated depth view.
-- **Dissolve** and **Restore** scatter and reassemble numeric digits.
-- **Camera on** enables hand tracking after browser permission is granted.
-- Fist dissolves, thumbs up restores, an open palm moves the view, pointing sweeps digits and a victory sign creates a burst.
-- **Portrait 3D** switches to the enhanced photo view. **Numeric 3D** is the default.
+- Move your hand left or right to turn the portrait. An open palm works well.
+- Pinch thumb and index finger with the other fingers extended to zoom.
+- Fist dissolves, thumbs up restores, pointing turns and bursts, and a victory sign creates a burst.
+- Drag the portrait or use **Turn left**, **Center** and **Turn right** without a camera.
 
-Camera access requires HTTPS or localhost and a supported browser. Frames are processed locally in the browser. A phone cannot use the computer's 127.0.0.1 address. WebGL is used for depth rendering, with a 2D fallback when unavailable.
+The 3D surface is a perspective relief reconstructed from one photo. It supports turning within a limited range. Unseen sides and a full 360-degree model require additional views or a 3D scan. A compatibility renderer is used if WebGL is unavailable.
 
-The portrait uses simulated depth from a single photograph. The MediaPipe runtime license is in `gesture-assets/LICENSE.txt`.
+MediaPipe's license is included in `gesture-assets/LICENSE.txt`.
